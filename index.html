@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIS & Environmental Data Analyst — 16-Week Roadmap</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eaf1ec;
+      --text: #16241c;
+      --muted: #52685a;
+      --primary: #1b6b4b;
+      --primary-hover: #14543a;
+      --accent: #0f766e;
+      --border: #d5e2d9;
+      --shadow: 0 4px 18px rgba(15, 45, 30, 0.06);
+      --radius: 14px;
+      --badge-bg: #dff2e8;
+      --badge-text: #115238;
+      --warn: #b45309;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1612;
+      --surface: #15211b;
+      --surface-alt: #1d2d25;
+      --text: #e6f0ea;
+      --muted: #93aba0;
+      --primary: #34d399;
+      --primary-hover: #10b981;
+      --accent: #2dd4bf;
+      --border: #283d32;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --badge-bg: #1b382c;
+      --badge-text: #6ee7b7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 60px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button, .btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .btn-primary { color: #062117; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    [data-theme="dark"] .btn-primary:hover { color: #062117; }
+
+    .progress-wrap {
+      margin-top: 18px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .tab-btn.active { color: #062117; }
+
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+
+    .task-item.done { opacity: 0.65; }
+    .task-item.done .task-text { text-decoration: line-through; }
+
+    .task-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-body { flex: 1; }
+    .task-text { font-size: 0.94rem; font-weight: 600; }
+    .task-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .task-del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 2px 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .task-del:hover { color: #dc2626; }
+
+    .add-task-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .add-task-row input, .add-task-row select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .add-task-row input { flex: 1; min-width: 180px; }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .glossary-table th, .glossary-table td {
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .glossary-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .glossary-term {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .glossary-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-top: 4px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.25rem; }
+      .glossary-table th:nth-child(3),
+      .glossary-table td:nth-child(3) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>🌍 GIS & Environmental Data Analyst</h1>
+          <p class="subtitle">16-тижневий RoadMap переходу для ринку Онтаріо (Orillia / Simcoe County / GTA)</p>
+        </div>
+        <button id="themeToggle" title="Змінити тему">🌓 Тема</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Загальний прогрес</span>
+          <span id="progressText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="exportBtn">⬇️ Експорт JSON</button>
+        <button id="importBtn">⬆️ Імпорт JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+        <button id="resetBtn">↺ Скинути прогрес</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="roadmap">🗺️ RoadMap (Тижні 1–16)</button>
+      <button class="tab-btn" data-tab="english">🗣️ Англійська мова</button>
+      <button class="tab-btn" data-tab="glossary">📖 Словник GIS & Екологія</button>
+      <button class="tab-btn" data-tab="notes">📝 Нотатки</button>
+    </div>
+
+    <!-- TAB 1: ROADMAP -->
+    <div id="tab-roadmap" class="section-view active">
+      <div id="phasesContainer"></div>
+      <div class="card">
+        <div class="card-title">➕ Додати власне завдання</div>
+        <div class="add-task-row">
+          <input type="text" id="newTaskText" placeholder="Наприклад: Переглянути вакансії County of Simcoe" />
+          <select id="newTaskPhase"></select>
+          <button class="btn-primary" id="addTaskBtn">Додати</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ENGLISH -->
+    <div id="tab-english" class="section-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗣️ План підтягнення англійської мови для GIS та екології</div>
+          <span class="badge" id="englishBadge">0%</span>
+        </div>
+        <p class="subtitle" style="margin-bottom:12px;">
+          Фокус на практичній робочій лексиці, яка реально потрібна на співбесідах у муніципалітетах, Conservation Authorities та консалтингу Онтаріо.
+        </p>
+        <ul class="task-list" id="englishList"></ul>
+        <div class="add-task-row">
+          <input type="text" id="newEngTaskText" placeholder="Додати власну ціль з англійської..." />
+          <button class="btn-primary" id="addEngTaskBtn">Додати</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💡 Шпаргалка для співбесіди (як перекласти досвід у ландшафті)</div>
+        <div style="margin-top:10px; font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
+          <div>❌ <em>"I checked sprinklers and drainage."</em></div>
+          <div>✅ <strong>"I managed irrigation assets, monitored surface runoff, and performed QA/QC on site operations."</strong></div>
+          <div style="margin-top:6px;">❌ <em>"I worked outside cutting grass and fixing pipes."</em></div>
+          <div>✅ <strong>"Over 7 years in Ontario, I executed field assessments, tracked resource usage, and ensured site safety and environmental compliance."</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: GLOSSARY -->
+    <div id="tab-glossary" class="section-view">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📖 Короткий словник термінів: GIS, Дані та Екологія (Онтаріо)</div>
+          <span class="badge" id="glossaryCount">20 термінів</span>
+        </div>
+        <input type="text" class="search-box" id="glossarySearch" placeholder="🔍 Пошук терміна англійською або українською (наприклад: watershed, SQL, DEM)..." />
+        <div class="table-wrap">
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th>Термін</th>
+                <th>Переклад / Значення</th>
+                <th>Як вживають в Онтаріо</th>
+              </tr>
+            </thead>
+            <tbody id="glossaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: NOTES -->
+    <div id="tab-notes" class="section-view">
+      <div class="card">
+        <div class="card-title">📝 Особисті нотатки, посилання та ідеї для портфоліо</div>
+        <p class="subtitle">Зберігаються автоматично в браузері (localStorage).</p>
+        <textarea id="personalNotes" placeholder="Сюди можна записувати посилання на Ontario GeoHub, акаунт GitHub, нотатки до курсів Esri та Coursera, контакти для EPt..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Збережено!</div>
+
+  <script>
+    const DEFAULT_STATE = {
+      theme: "light",
+      notes: "",
+      phases: [
+        {
+          id: "phase1",
+          title: "Етап 1: Старт, легалізація та база GIS",
+          period: "Тижні 1–4",
+          tasks: [
+            { id: "p1-1", text: "Подати заявку на статус EPt (ECO Canada)", sub: "Прикріпити готовий PDF-звіт WES", done: false },
+            { id: "p1-2", text: "Оформити ліцензію ArcGIS for Personal Use ($100 USD/рік)", sub: "ArcGIS Pro, ArcGIS Online, Field Maps та Esri Academy", done: false },
+            { id: "p1-3", text: "Пройти безкоштовний модуль GIS Basics в Esri Academy", sub: "Базові поняття карт, шарів і проекцій", done: false },
+            { id: "p1-4", text: "Освоїти системи координат Онтаріо (NAD83 / UTM Zone 17N)", sub: "Інструменти Buffer, Clip, Intersect, DEM", done: false },
+            { id: "p1-5", text: "Пройти курси 1–2 спеціалізації UC Davis GIS (Coursera)", sub: "Векторні та растрові дані в ArcGIS Pro", done: false }
+          ]
+        },
+        {
+          id: "phase2",
+          title: "Етап 2: Просторові бази даних та збір даних",
+          period: "Тижні 5–8",
+          tasks: [
+            { id: "p2-1", text: "Повторити SQL з Mate Academy (JOIN, GROUP BY, агрегації)", sub: "Зв'язати бази даних із GIS-шарами", done: false },
+            { id: "p2-2", text: "Встановити PostgreSQL + PostGIS та підключити до QGIS/ArcGIS Pro", sub: "Вивчити ST_Within, ST_Distance, ST_Buffer", done: false },
+            { id: "p2-3", text: "Пройти короткий курс Query Spatial with PostGIS", sub: "Практика просторових SQL-запитів", done: false },
+            { id: "p2-4", text: "Налаштувати форму в ArcGIS Survey123 / Field Maps", sub: "Приклад: інвентаризація дерев або точок зрошення", done: false },
+            { id: "p2-5", text: "Завершити курси 3–4 UC Davis GIS (Coursera)", sub: "Геоаналіз і робочі процеси у ModelBuilder", done: false }
+          ]
+        },
+        {
+          id: "phase3",
+          title: "Етап 3: Python для GIS та екологічної аналітики",
+          period: "Тижні 9–12",
+          tasks: [
+            { id: "p3-1", text: "Освоїти базовий синтаксис Python (VS Code / Jupyter)", sub: "Списки, словники, цикли, функції (після Java — швидко)", done: false },
+            { id: "p3-2", text: "Вивчити бібліотеку Pandas", sub: "Очищення CSV/Excel з екологічними показниками", done: false },
+            { id: "p3-3", text: "Вивчити GeoPandas", sub: "Shapefile/GeoJSON у коді, sjoin, розрахунок площ", done: false },
+            { id: "p3-4", text: "Спробувати ArcPy в ArcGIS Pro", sub: "Автоматизація оновлення карт одним скриптом", done: false },
+            { id: "p3-5", text: "Зібрати простий дашборд у Power BI або Excel (Pivot)", sub: "Для візуалізації екологічної звітності", done: false }
+          ]
+        },
+        {
+          id: "phase4",
+          title: "Етап 4: Портфоліо Онтаріо та пошук роботи",
+          period: "Тижні 13–16",
+          tasks: [
+            { id: "p4-1", text: "Проєкт 1: Оцінка стоку та ерозії ґрунтів (Lake Simcoe Watershed)", sub: "Використати дані Ontario GeoHub та DEM", done: false },
+            { id: "p4-2", text: "Проєкт 2: Python-аналіз даних якості води / опадів в Онтаріо", sub: "Опублікувати код і графіки на GitHub", done: false },
+            { id: "p4-3", text: "Проєкт 3: Інтерактивна карта StoryMap (зелені зони / іригація)", sub: "Показати синергію вашого досвіду та Web GIS", done: false },
+            { id: "p4-4", text: "Оновити резюме (WES + EPt + 7 років досвіду як Asset Management)", sub: "Адаптувати під Simcoe County, Orillia, Barrie, LSRCA", done: false },
+            { id: "p4-5", text: "Почати щоденну подачу на вакансії GIS / Environmental Data Analyst", sub: "Муніципалітети, Conservation Authorities, консалтинг", done: false }
+          ]
+        }
+      ],
+      englishTasks: [
+        { id: "eng-1", text: "Вчити профільну термінологію (GIS, watershed, compliance, hydrology)", sub: "Записувати нові терміни прямо під час курсів Esri та Coursera", done: false },
+        { id: "eng-2", text: "Дивитися YouTube-уроки з ArcGIS Pro та Python англійською (з субтитрами)", sub: "15–20 хв на день для звикання до робочої лексики", done: false },
+        { id: "eng-3", text: "Підготувати та проговорити вголос 5–7 типових відповідей для співбесіди", sub: "Tell me about yourself, опис досвіду в ландшафті та SQL/Python", done: true },
+        { id: "eng-4", text: "Написати опис 3 портфоліо-проєктів англійською для GitHub / StoryMaps", sub: "Використовувати терміни QA/QC, Spatial Query, Asset Management", done: false },
+        { id: "eng-5", text: "Пройти 1 тренувальну співбесіду англійською (наприклад, через AI-чат або з другом)", sub: "Сфокусуватися на впевненій подачі досвіду", done: false }
+      ]
+    };
+
+    const GLOSSARY = [
+      { term: "Vector vs. Raster", cat: "GIS", meaning: "Векторні (точки, лінії, полігони) та растрові дані (сітка пікселів, супутникові знімки).", context: "Vector — дороги, труби, ділянки. Raster — рельєф та знімки." },
+      { term: "DEM (Digital Elevation Model)", cat: "GIS", meaning: "Цифрова модель рельєфу.", context: "Використовується для аналізу схилів, стоку води та зон затоплення." },
+      { term: "CRS / Projection", cat: "GIS", meaning: "Система координат / Проекція.", context: "Локальний стандарт Онтаріо: NAD83 / UTM Zone 17N." },
+      { term: "Geodatabase (GDB) / Shapefile", cat: "GIS", meaning: "Геобаза даних / Шейп-файл.", context: "Основні формати зберігання просторових шарів в ArcGIS Pro." },
+      { term: "Buffer / Clip / Intersect", cat: "GIS", meaning: "Буферизація / Обрізка / Перетин шарів.", context: "Пошук об'єктів у заданому радіусі (наприклад, 30 м від річки)." },
+      { term: "Attribute Table", cat: "GIS", meaning: "Атрибутивна таблиця, прикріплена до шару карти.", context: "У рядках — об'єкти, у стовпцях — їхні характеристики." },
+      { term: "Feature Class", cat: "GIS", meaning: "Клас однотипних просторових об'єктів у Geodatabase.", context: "Наприклад, усі дерева в парку або пожежні гідранти." },
+      { term: "Metadata", cat: "GIS", meaning: "Метадані («паспорт» шару карти).", context: "Хто, коли, яким методом і в якій проекції створив дані." },
+      { term: "Spatial Query", cat: "Data & SQL", meaning: "Просторовий запит за розташуванням.", context: "У PostGIS/ArcGIS: знайти всі колодязі в межах певного басейну." },
+      { term: "Primary Key / Foreign Key", cat: "Data & SQL", meaning: "Первинний / Зовнішній ключ для зв'язування таблиць.", context: "Ідентифікатор запису (наприклад, parcel_id) для SQL JOIN." },
+      { term: "Data Cleaning / QA/QC", cat: "Data & SQL", meaning: "Очищення даних / Контроль якості (Quality Assurance / Control).", context: "Перевірка баз на помилки, пропуски та дублікати." },
+      { term: "ETL (Extract, Transform, Load)", cat: "Data & SQL", meaning: "Витяг, перетворення, завантаження даних.", context: "Забрали сирий CSV, почистили скриптом Pandas, завантажили в базу." },
+      { term: "Field Mapping", cat: "Data & SQL", meaning: "Польовий збір даних на об'єкті.", context: "Оновлення бази зі смартфона/планшета через Field Maps чи Survey123." },
+      { term: "Automation Script", cat: "Data & SQL", meaning: "Скрипт автоматизації рутинної роботи.", context: "Код на Python (ArcPy / GeoPandas), що замінює ручне клікання." },
+      { term: "Watershed", cat: "Екологія", meaning: "Водозбірний басейн.", context: "Територія стоку води в одне озеро чи річку (наприклад, Lake Simcoe)." },
+      { term: "Stormwater Management", cat: "Екологія", meaning: "Управління зливовими водами та дренажем.", context: "Запобігання затопленням і забрудненню водойм." },
+      { term: "Floodplain / Runoff", cat: "Екологія", meaning: "Заплава / Поверхневий стік.", context: "Зони підтоплення під час паводків і рух води по поверхні ґрунту." },
+      { term: "Wetland", cat: "Екологія", meaning: "Водно-болотні угіддя.", context: "Охоронювані території в Онтаріо з обов'язковими буферними зонами." },
+      { term: "ECA (Environmental Compliance Approval)", cat: "Екологія", meaning: "Офіційний екологічний дозвіл у провінції Онтаріо.", context: "Видається MECP на роботу об'єктів, викиди або водовідведення." },
+      { term: "Asset Management", cat: "Екологія", meaning: "Управління інфраструктурними активами.", context: "Облік і картографування труб, клапанів поливу, дерев, доріг." }
+    ];
+
+    const STORAGE_KEY = "gis_roadmap_tracker_v2";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState(msg) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+      if (msg) showToast(msg);
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme || "light");
+    }
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      const select = document.getElementById("newTaskPhase");
+      container.innerHTML = "";
+      select.innerHTML = "";
+
+      state.phases.forEach((phase) => {
+        const opt = document.createElement("option");
+        opt.value = phase.id;
+        opt.textContent = phase.title;
+        select.appendChild(opt);
+
+        const doneCount = phase.tasks.filter(t => t.done).length;
+        const pct = phase.tasks.length ? Math.round((doneCount / phase.tasks.length) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <div>
+              <div class="card-title">${phase.title}</div>
+              <div class="subtitle">${phase.period}</div>
+            </div>
+            <span class="badge">${doneCount}/${phase.tasks.length} (${pct}%)</span>
+          </div>
+          <ul class="task-list"></ul>
+        `;
+
+        const ul = card.querySelector(".task-list");
+        phase.tasks.forEach(task => {
+          const li = createTaskElement(task, () => {
+            task.done = !task.done;
+            renderPhases();
+            saveState();
+          }, () => {
+            phase.tasks = phase.tasks.filter(x => x.id !== task.id);
+            renderPhases();
+            saveState("Завдання видалено");
+          });
+          ul.appendChild(li);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderEnglish() {
+      const ul = document.getElementById("englishList");
+      ul.innerHTML = "";
+      if (!state.englishTasks) state.englishTasks = JSON.parse(JSON.stringify(DEFAULT_STATE.englishTasks));
+
+      const doneCount = state.englishTasks.filter(t => t.done).length;
+      const pct = state.englishTasks.length ? Math.round((doneCount / state.englishTasks.length) * 100) : 0;
+      document.getElementById("englishBadge").textContent = `${doneCount}/${state.englishTasks.length} (${pct}%)`;
+
+      state.englishTasks.forEach(task => {
+        const li = createTaskElement(task, () => {
+          task.done = !task.done;
+          renderEnglish();
+          saveState();
+        }, () => {
+          state.englishTasks = state.englishTasks.filter(x => x.id !== task.id);
+          renderEnglish();
+          saveState("Видалено");
+        });
+        ul.appendChild(li);
+      });
+    }
+
+    function createTaskElement(task, onToggle, onDelete) {
+      const li = document.createElement("li");
+      li.className = "task-item" + (task.done ? " done" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = task.done;
+      cb.addEventListener("change", onToggle);
+
+      const body = document.createElement("div");
+      body.className = "task-body";
+      body.innerHTML = `
+        <div class="task-text">${escapeHtml(task.text)}</div>
+        ${task.sub ? `<div class="task-sub">${escapeHtml(task.sub)}</div>` : ""}
+      `;
+
+      const del = document.createElement("button");
+      del.className = "task-del";
+      del.title = "Видалити";
+      del.textContent = "✕";
+      del.addEventListener("click", onDelete);
+
+      li.appendChild(cb);
+      li.appendChild(body);
+      li.appendChild(del);
+      return li;
+    }
+
+    function renderGlossary(filter = "") {
+      const tbody = document.getElementById("glossaryBody");
+      tbody.innerHTML = "";
+      const q = filter.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.meaning.toLowerCase().includes(q) ||
+        item.context.toLowerCase().includes(q) ||
+        item.cat.toLowerCase().includes(q)
+      );
+
+      document.getElementById("glossaryCount").textContent = `${filtered.length} термінів`;
+
+      filtered.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="glossary-term">${escapeHtml(item.term)}</div>
+            <span class="glossary-cat">${escapeHtml(item.cat)}</span>
+          </td>
+          <td>${escapeHtml(item.meaning)}</td>
+          <td>${escapeHtml(item.context)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateProgress() {
+      const allRoadmap = state.phases.flatMap(p => p.tasks);
+      const allEng = state.englishTasks || [];
+      const total = allRoadmap.length + allEng.length;
+      const done = allRoadmap.filter(t => t.done).length + allEng.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${done} / ${total} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Theme
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    // Add Roadmap Task
+    document.getElementById("addTaskBtn").addEventListener("click", () => {
+      const input = document.getElementById("newTaskText");
+      const text = input.value.trim();
+      if (!text) return;
+      const phaseId = document.getElementById("newTaskPhase").value;
+      const phase = state.phases.find(p => p.id === phaseId);
+      if (phase) {
+        phase.tasks.push({ id: "custom-" + Date.now(), text, sub: "", done: false });
+        input.value = "";
+        renderPhases();
+        saveState("Завдання додано!");
+      }
+    });
+
+    // Add English Task
+    document.getElementById("addEngTaskBtn").addEventListener("click", () => {
+      const input = document.getElementById("newEngTaskText");
+      const text = input.value.trim();
+      if (!text) return;
+      state.englishTasks.push({ id: "eng-" + Date.now(), text, sub: "", done: false });
+      input.value = "";
+      renderEnglish();
+      saveState("Ціль з англійської додано!");
+    });
+
+    // Notes
+    const notesEl = document.getElementById("personalNotes");
+    notesEl.value = state.notes || "";
+    notesEl.addEventListener("input", () => {
+      state.notes = notesEl.value;
+      saveState();
+    });
+
+    // Glossary Search
+    document.getElementById("glossarySearch").addEventListener("input", (e) => {
+      renderGlossary(e.target.value);
+    });
+
+    // Export JSON
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gis-roadmap-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Прогрес експортовано!");
+    });
+
+    // Import JSON
+    document.getElementById("importBtn").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (imported && imported.phases) {
+            state = imported;
+            applyTheme();
+            notesEl.value = state.notes || "";
+            renderPhases();
+            renderEnglish();
+            saveState("Прогрес успішно імпортовано!");
+          }
+        } catch (err) {
+          alert("Помилка читання JSON-файлу.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Точно скинути весь прогрес та власні завдання?")) {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        applyTheme();
+        notesEl.value = "";
+        renderPhases();
+        renderEnglish();
+        saveState("Прогрес скинуто");
+      }
+    });
+
+    // Init
+    applyTheme();
+    renderPhases();
+    renderEnglish();
+    renderGlossary();
+    updateProgress();
+  </script>
+</body>
+</html>
