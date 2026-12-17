@@ -4,439 +4,379 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GIS & Environmental Data Analyst — 16-Week Roadmap</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #f3f7f4;
-      --surface: #ffffff;
-      --surface-alt: #eaf1ec;
-      --text: #16241c;
-      --muted: #52685a;
-      --primary: #1b6b4b;
-      --primary-hover: #14543a;
-      --accent: #0f766e;
-      --border: #d5e2d9;
-      --shadow: 0 4px 18px rgba(15, 45, 30, 0.06);
-      --radius: 14px;
-      --badge-bg: #dff2e8;
-      --badge-text: #115238;
-      --warn: #b45309;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0e1612;
-      --surface: #15211b;
-      --surface-alt: #1d2d25;
-      --text: #e6f0ea;
-      --muted: #93aba0;
-      --primary: #34d399;
-      --primary-hover: #10b981;
-      --accent: #2dd4bf;
-      --border: #283d32;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-      --badge-bg: #1b382c;
-      --badge-text: #6ee7b7;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 14px 60px;
-      transition: background 0.25s, color 0.25s;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
+    .progress-transition {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .subtitle {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    button, .btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    button:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    [data-theme="dark"] .btn-primary { color: #062117; }
-    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
-    [data-theme="dark"] .btn-primary:hover { color: #062117; }
-
-    .progress-wrap {
-      margin-top: 18px;
-    }
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 12px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.35s ease;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .tab-btn {
-      padding: 9px 15px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    [data-theme="dark"] .tab-btn.active { color: #062117; }
-
-    .section-view { display: none; }
-    .section-view.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .task-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: opacity 0.2s;
-    }
-
-    .task-item.done { opacity: 0.65; }
-    .task-item.done .task-text { text-decoration: line-through; }
-
-    .task-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      cursor: pointer;
+    .checkbox-custom {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.425rem;
+      width: 1.25rem;
+      height: 1.25rem;
       flex-shrink: 0;
-    }
-
-    .task-body { flex: 1; }
-    .task-text { font-size: 0.94rem; font-weight: 600; }
-    .task-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
-
-    .task-del {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 2px 6px;
-      font-size: 1rem;
       cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
     }
-    .task-del:hover { color: #dc2626; }
-
-    .add-task-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+    .dark .checkbox-custom {
+      background-color: #0f172a;
+      border-color: #334155;
     }
-    .add-task-row input, .add-task-row select, textarea {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.88rem;
-      font-family: inherit;
+    .checkbox-custom:hover {
+      border-color: #0284c7;
     }
-    .add-task-row input { flex: 1; min-width: 180px; }
-
-    textarea {
-      width: 100%;
-      min-height: 100px;
-      resize: vertical;
-      margin-top: 8px;
+    .dark .checkbox-custom:hover {
+      border-color: #38bdf8;
     }
-
-    .search-box {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 0.92rem;
-      margin-bottom: 14px;
+    .checkbox-custom:active {
+      transform: scale(0.92);
     }
-
-    .glossary-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
+    .checkbox-custom:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.28);
     }
-    .glossary-table th, .glossary-table td {
-      text-align: left;
-      padding: 10px 11px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
+    .checkbox-custom:checked {
+      background-color: #0284c7;
+      border-color: #0284c7;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
     }
-    .glossary-table th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--text);
+    .dark .checkbox-custom:checked {
+      background-color: #0ea5e9;
+      border-color: #0ea5e9;
     }
-    .glossary-term {
-      font-weight: 700;
-      color: var(--primary);
+    .select-custom {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2.35rem;
     }
-    .glossary-cat {
-      display: inline-block;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      margin-top: 4px;
+    .dark .select-custom {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
-
-    .table-wrap { overflow-x: auto; }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: var(--text);
-      color: var(--surface);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 100;
+    .toast-enter {
+      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .toast.show { opacity: 1; }
-
-    @media (max-width: 600px) {
-      h1 { font-size: 1.25rem; }
-      .glossary-table th:nth-child(3),
-      .glossary-table td:nth-child(3) { display: none; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <div>
-          <h1>🌍 GIS & Environmental Data Analyst</h1>
-          <p class="subtitle">16-тижневий RoadMap переходу для ринку Онтаріо (Orillia / Simcoe County / GTA)</p>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200 selection:bg-ocean-200 selection:text-ocean-900 dark:selection:bg-ocean-800 dark:selection:text-ocean-50">
+  <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8 pb-20">
+
+    <!-- Header Card -->
+    <header class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5 sm:p-6 mb-5">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ocean-50 text-ocean-700 border border-ocean-200/80 dark:bg-ocean-950/80 dark:text-ocean-300 dark:border-ocean-800/80 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-ocean-500"></span>
+            Ontario Career Pivot • 16 тижнів
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+            GIS & Environmental Data Analyst
+          </h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Персональний трекер переходу для ринку Онтаріо (Orillia / Simcoe County / GTA)
+          </p>
         </div>
-        <button id="themeToggle" title="Змінити тему">🌓 Тема</button>
+
+        <button id="themeToggle" type="button" title="Змінити тему" aria-label="Змінити тему"
+          class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-ocean-50 text-slate-600 hover:text-ocean-700 border border-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:hover:text-ocean-300 dark:border-slate-700 transition-all active:scale-95">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-meta">
-          <span>Загальний прогрес</span>
-          <span id="progressText">0 / 0 (0%)</span>
+      <!-- Progress bar -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+          <span class="text-slate-600 dark:text-slate-300">Загальний прогрес</span>
+          <span id="progressText" class="text-ocean-700 dark:text-ocean-400 tabular-nums">0 / 0 (0%)</span>
         </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-200/70 dark:border-slate-700/70">
+          <div id="progressFill" class="h-full rounded-full bg-gradient-to-r from-ocean-600 via-ocean-500 to-cyan-400 progress-transition" style="width: 0%;"></div>
         </div>
       </div>
 
-      <div class="controls">
-        <button id="exportBtn">⬇️ Експорт JSON</button>
-        <button id="importBtn">⬆️ Імпорт JSON</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" />
-        <button id="resetBtn">↺ Скинути прогрес</button>
+      <!-- Action buttons -->
+      <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <button id="exportBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 hover:border-ocean-300 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:hover:text-ocean-300 dark:border-slate-700 transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+          </svg>
+          Експорт JSON
+        </button>
+
+        <button id="importBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-ocean-50 text-slate-700 hover:text-ocean-700 border border-slate-200 hover:border-ocean-300 dark:bg-slate-800/80 dark:hover:bg-slate-800 dark:text-slate-200 dark:hover:text-ocean-300 dark:border-slate-700 transition-all active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"></path>
+          </svg>
+          Імпорт JSON
+        </button>
+        <input type="file" id="importFile" accept=".json" class="hidden" />
+
+        <button id="resetBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-transparent hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-transparent hover:border-rose-200 dark:text-slate-400 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 dark:hover:border-rose-900/60 transition-all active:scale-95 sm:ml-auto">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8m0 0V3m0 5h5"></path>
+          </svg>
+          Скинути прогрес
+        </button>
       </div>
     </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="roadmap">🗺️ RoadMap (Тижні 1–16)</button>
-      <button class="tab-btn" data-tab="english">🗣️ Англійська мова</button>
-      <button class="tab-btn" data-tab="glossary">📖 Словник GIS & Екологія</button>
-      <button class="tab-btn" data-tab="notes">📝 Нотатки</button>
-    </div>
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-200/90 dark:border-slate-800 rounded-2xl p-1.5 mb-5 shadow-sm">
+      <button type="button" data-tab="roadmap"
+        class="tab-btn active shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+        </svg>
+        RoadMap
+      </button>
+      <button type="button" data-tab="english"
+        class="tab-btn shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+        </svg>
+        Англійська
+      </button>
+      <button type="button" data-tab="glossary"
+        class="tab-btn shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+        </svg>
+        Словник
+      </button>
+      <button type="button" data-tab="notes"
+        class="tab-btn shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+        </svg>
+        Нотатки
+      </button>
+    </nav>
 
     <!-- TAB 1: ROADMAP -->
-    <div id="tab-roadmap" class="section-view active">
-      <div id="phasesContainer"></div>
-      <div class="card">
-        <div class="card-title">➕ Додати власне завдання</div>
-        <div class="add-task-row">
-          <input type="text" id="newTaskText" placeholder="Наприклад: Переглянути вакансії County of Simcoe" />
-          <select id="newTaskPhase"></select>
-          <button class="btn-primary" id="addTaskBtn">Додати</button>
+    <section id="tab-roadmap" class="section-view space-y-4">
+      <!-- Task Filter Bar -->
+      <div class="flex items-center justify-between flex-wrap gap-2 px-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">План навчання (Тижні 1–16)</span>
+        <div class="inline-flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-1">
+          <button type="button" data-filter="all" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">Усі</button>
+          <button type="button" data-filter="todo" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">Невиконані</button>
+          <button type="button" data-filter="done" class="filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">Виконані</button>
         </div>
       </div>
-    </div>
+
+      <div id="phasesContainer" class="space-y-4"></div>
+
+      <!-- Add Task Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5">
+        <h2 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ocean-50 text-ocean-600 dark:bg-ocean-950 dark:text-ocean-400 text-xs font-bold">+</span>
+          Додати власне завдання
+        </h2>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="newTaskText" placeholder="Наприклад: Переглянути вакансії County of Simcoe"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-base sm:text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/80 hover:border-ocean-300 dark:hover:border-ocean-700 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 transition-all" />
+          <select id="newTaskPhase"
+            class="select-custom sm:w-56 px-3.5 py-2.5 rounded-xl text-base sm:text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-700/80 hover:border-ocean-300 dark:hover:border-ocean-700 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 cursor-pointer transition-all"></select>
+          <button id="addTaskBtn" type="button"
+            class="shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-ocean-600 hover:bg-ocean-700 text-white dark:bg-ocean-500 dark:hover:bg-ocean-400 dark:text-slate-950 shadow-sm shadow-ocean-600/20 transition-all active:scale-95">
+            Додати
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- TAB 2: ENGLISH -->
-    <div id="tab-english" class="section-view">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🗣️ План підтягнення англійської мови для GIS та екології</div>
-          <span class="badge" id="englishBadge">0%</span>
+    <section id="tab-english" class="section-view hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">План англійської для GIS та екології</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Фокус на практичній робочій лексиці, яка реально потрібна на співбесідах у муніципалітетах, Conservation Authorities та консалтингу Онтаріо.
+            </p>
+          </div>
+          <span id="englishBadge" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold bg-ocean-50 text-ocean-700 border border-ocean-200/80 dark:bg-ocean-950 dark:text-ocean-300 dark:border-ocean-800 tabular-nums">0%</span>
         </div>
-        <p class="subtitle" style="margin-bottom:12px;">
-          Фокус на практичній робочій лексиці, яка реально потрібна на співбесідах у муніципалітетах, Conservation Authorities та консалтингу Онтаріо.
-        </p>
-        <ul class="task-list" id="englishList"></ul>
-        <div class="add-task-row">
-          <input type="text" id="newEngTaskText" placeholder="Додати власну ціль з англійської..." />
-          <button class="btn-primary" id="addEngTaskBtn">Додати</button>
+
+        <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden my-4">
+          <div id="englishFill" class="h-full rounded-full bg-gradient-to-r from-ocean-600 to-cyan-400 progress-transition" style="width: 0%;"></div>
+        </div>
+
+        <ul id="englishList" class="space-y-2.5"></ul>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+          <input type="text" id="newEngTaskText" placeholder="Додати власну ціль з англійської..."
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-base sm:text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/80 hover:border-ocean-300 dark:hover:border-ocean-700 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 transition-all" />
+          <button id="addEngTaskBtn" type="button"
+            class="shrink-0 px-5 py-2.5 rounded-xl text-sm font-semibold bg-ocean-600 hover:bg-ocean-700 text-white dark:bg-ocean-500 dark:hover:bg-ocean-400 dark:text-slate-950 shadow-sm shadow-ocean-600/20 transition-all active:scale-95">
+            Додати
+          </button>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">💡 Шпаргалка для співбесіди (як перекласти досвід у ландшафті)</div>
-        <div style="margin-top:10px; font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
-          <div>❌ <em>"I checked sprinklers and drainage."</em></div>
-          <div>✅ <strong>"I managed irrigation assets, monitored surface runoff, and performed QA/QC on site operations."</strong></div>
-          <div style="margin-top:6px;">❌ <em>"I worked outside cutting grass and fixing pipes."</em></div>
-          <div>✅ <strong>"Over 7 years in Ontario, I executed field assessments, tracked resource usage, and ensured site safety and environmental compliance."</strong></div>
+      <!-- Interview Cheat Sheet -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-3">
+          Шпаргалка для співбесіди: як перекласти досвід у ландшафті
+        </h3>
+        <div class="space-y-3 text-sm">
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div class="px-3.5 py-2 bg-rose-50/70 dark:bg-rose-950/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm flex items-start gap-2">
+              <span class="font-bold shrink-0">Замість:</span>
+              <em class="opacity-90">"I checked sprinklers and drainage."</em>
+            </div>
+            <div class="px-3.5 py-2.5 bg-ocean-50/70 dark:bg-ocean-950/35 text-ocean-900 dark:text-ocean-100 text-xs sm:text-sm flex items-start gap-2 border-t border-slate-200/70 dark:border-slate-800">
+              <span class="font-bold text-ocean-700 dark:text-ocean-400 shrink-0">Кажіть:</span>
+              <span class="font-medium">"I managed irrigation assets, monitored surface runoff, and performed QA/QC on site operations."</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div class="px-3.5 py-2 bg-rose-50/70 dark:bg-rose-950/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm flex items-start gap-2">
+              <span class="font-bold shrink-0">Замість:</span>
+              <em class="opacity-90">"I worked outside cutting grass and fixing pipes."</em>
+            </div>
+            <div class="px-3.5 py-2.5 bg-ocean-50/70 dark:bg-ocean-950/35 text-ocean-900 dark:text-ocean-100 text-xs sm:text-sm flex items-start gap-2 border-t border-slate-200/70 dark:border-slate-800">
+              <span class="font-bold text-ocean-700 dark:text-ocean-400 shrink-0">Кажіть:</span>
+              <span class="font-medium">"Over 7 years in Ontario, I executed field assessments, tracked resource usage, and ensured site safety and environmental compliance."</span>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 3: GLOSSARY -->
-    <div id="tab-glossary" class="section-view">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📖 Короткий словник термінів: GIS, Дані та Екологія (Онтаріо)</div>
-          <span class="badge" id="glossaryCount">20 термінів</span>
+    <section id="tab-glossary" class="section-view hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5">
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Словник: GIS, Дані та Екологія (Онтаріо)</h2>
+          <span id="glossaryCount" class="px-2.5 py-1 rounded-full text-xs font-bold bg-ocean-50 text-ocean-700 border border-ocean-200/80 dark:bg-ocean-950 dark:text-ocean-300 dark:border-ocean-800 tabular-nums">20 термінів</span>
         </div>
-        <input type="text" class="search-box" id="glossarySearch" placeholder="🔍 Пошук терміна англійською або українською (наприклад: watershed, SQL, DEM)..." />
-        <div class="table-wrap">
-          <table class="glossary-table">
+
+        <!-- Search + Category Chips -->
+        <div class="space-y-3 mb-4">
+          <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path stroke-linecap="round" d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input type="text" id="glossarySearch" placeholder="Пошук терміна (наприклад: watershed, SQL, DEM)..."
+              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-base sm:text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/80 hover:border-ocean-300 dark:hover:border-ocean-700 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 transition-all" />
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-gcat="all" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all">Усі</button>
+            <button type="button" data-gcat="GIS" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all">GIS</button>
+            <button type="button" data-gcat="Data & SQL" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all">Data & SQL</button>
+            <button type="button" data-gcat="Екологія" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all">Екологія</button>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden sm:block overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-sm">
             <thead>
-              <tr>
-                <th>Термін</th>
-                <th>Переклад / Значення</th>
-                <th>Як вживають в Онтаріо</th>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-xs uppercase tracking-wider">
+                <th class="px-4 py-3 font-semibold border-b border-slate-200 dark:border-slate-800">Термін</th>
+                <th class="px-4 py-3 font-semibold border-b border-slate-200 dark:border-slate-800">Переклад / Значення</th>
+                <th class="px-4 py-3 font-semibold border-b border-slate-200 dark:border-slate-800">Як вживають в Онтаріо</th>
               </tr>
             </thead>
-            <tbody id="glossaryBody"></tbody>
+            <tbody id="glossaryBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
           </table>
         </div>
+
+        <!-- Mobile Card List (preserves context column!) -->
+        <div id="glossaryMobile" class="sm:hidden space-y-2.5"></div>
       </div>
-    </div>
+    </section>
 
     <!-- TAB 4: NOTES -->
-    <div id="tab-notes" class="section-view">
-      <div class="card">
-        <div class="card-title">📝 Особисті нотатки, посилання та ідеї для портфоліо</div>
-        <p class="subtitle">Зберігаються автоматично в браузері (localStorage).</p>
-        <textarea id="personalNotes" placeholder="Сюди можна записувати посилання на Ontario GeoHub, акаунт GitHub, нотатки до курсів Esri та Coursera, контакти для EPt..."></textarea>
+    <section id="tab-notes" class="section-view hidden">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5">
+        <div class="flex items-center justify-between gap-2 mb-1">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Особисті нотатки та посилання</h2>
+          <span id="notesStatus" class="text-xs font-medium text-ocean-600 dark:text-ocean-400">Автозбереження</span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-3">
+          Зберігаються локально у браузері (localStorage) — для перенесення на інший пристрій використовуйте Експорт / Імпорт JSON.
+        </p>
+        <textarea id="personalNotes" rows="10"
+          placeholder="Сюди можна записувати посилання на Ontario GeoHub, акаунт GitHub, нотатки до курсів Esri та Coursera, контакти для EPt..."
+          class="w-full min-h-[220px] resize-y px-4 py-3 rounded-xl text-base sm:text-sm bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 border border-slate-200 dark:border-slate-700/80 hover:border-ocean-300 dark:hover:border-ocean-700 focus:outline-none focus:bg-white dark:focus:bg-slate-900 focus:border-ocean-500 focus:ring-2 focus:ring-ocean-500/20 leading-relaxed transition-all"></textarea>
+        <div class="flex justify-end mt-2">
+          <span id="notesCount" class="text-xs text-slate-400 dark:text-slate-500 tabular-nums">0 символів</span>
+        </div>
       </div>
-    </div>
+    </section>
+
   </div>
 
-  <div class="toast" id="toast">Збережено!</div>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     const DEFAULT_STATE = {
@@ -526,39 +466,135 @@
 
     const STORAGE_KEY = "gis_roadmap_tracker_v2";
     let state = loadState();
+    let currentFilter = "all";
+    let currentGlossaryCat = "all";
+    let notesTimer = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.phases)) {
+            if (!Array.isArray(parsed.englishTasks)) {
+              parsed.englishTasks = JSON.parse(JSON.stringify(DEFAULT_STATE.englishTasks));
+            }
+            return parsed;
+          }
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
     function saveState(msg) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
       updateProgress();
       if (msg) showToast(msg);
     }
 
     function showToast(text) {
-      const t = document.getElementById("toast");
-      t.textContent = text;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1800);
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      el.className = "toast-enter px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white dark:bg-ocean-50 dark:text-slate-900 shadow-lg border border-slate-700/60 dark:border-ocean-200";
+      el.textContent = text;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 260);
+      }, 2000);
     }
 
     function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme || "light");
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+    }
+
+    function setActiveTabStyle(activeBtn) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn === activeBtn;
+        btn.classList.toggle("active", isActive);
+        if (isActive) {
+          btn.className = "tab-btn active shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-ocean-600 text-white dark:bg-ocean-500 dark:text-slate-950 shadow-sm";
+        } else {
+          btn.className = "tab-btn shrink-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-400 hover:text-ocean-700 dark:hover:text-ocean-300 hover:bg-slate-100 dark:hover:bg-slate-800/70";
+        }
+      });
+    }
+
+    function setFilterStyle() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === currentFilter;
+        btn.className = active
+          ? "filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all bg-ocean-50 text-ocean-700 dark:bg-ocean-950 dark:text-ocean-300"
+          : "filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+      });
+    }
+
+    function setGlossaryCatStyle() {
+      document.querySelectorAll(".gcat-btn").forEach(btn => {
+        const active = btn.dataset.gcat === currentGlossaryCat;
+        btn.className = active
+          ? "gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all bg-ocean-600 text-white dark:bg-ocean-500 dark:text-slate-950"
+          : "gcat-btn px-3 py-1 rounded-full text-xs font-semibold transition-all bg-slate-100 text-slate-600 hover:bg-ocean-50 hover:text-ocean-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700";
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function createTaskElement(task, onToggle, onDelete) {
+      const li = document.createElement("li");
+      li.className = "group flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border transition-all " +
+        (task.done
+          ? "bg-slate-50/70 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/70 opacity-75"
+          : "bg-slate-50 dark:bg-slate-800/40 border-slate-200/80 dark:border-slate-800 hover:border-ocean-300 dark:hover:border-ocean-800");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "checkbox-custom mt-0.5";
+      cb.checked = !!task.done;
+      cb.addEventListener("change", onToggle);
+
+      const body = document.createElement("div");
+      body.className = "flex-1 min-w-0 cursor-pointer";
+      body.innerHTML = `
+        <div class="text-sm font-semibold leading-snug ${task.done ? "line-through text-slate-400 dark:text-slate-500" : "text-slate-800 dark:text-slate-100"}">${escapeHtml(task.text)}</div>
+        ${task.sub ? `<div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${escapeHtml(task.sub)}</div>` : ""}
+      `;
+      body.addEventListener("click", () => {
+        cb.checked = !cb.checked;
+        onToggle();
+      });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.title = "Видалити";
+      del.setAttribute("aria-label", "Видалити завдання");
+      del.className = "shrink-0 w-7 h-7 inline-flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-950/40 opacity-50 sm:opacity-30 sm:group-hover:opacity-100 transition-all";
+      del.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+      del.addEventListener("click", onDelete);
+
+      li.appendChild(cb);
+      li.appendChild(body);
+      li.appendChild(del);
+      return li;
     }
 
     function renderPhases() {
       const container = document.getElementById("phasesContainer");
       const select = document.getElementById("newTaskPhase");
+      const prevPhaseVal = select.value;
       container.innerHTML = "";
       select.innerHTML = "";
 
-      state.phases.forEach((phase) => {
+      state.phases.forEach(phase => {
         const opt = document.createElement("option");
         opt.value = phase.id;
         opt.textContent = phase.title;
@@ -567,35 +603,61 @@
         const doneCount = phase.tasks.filter(t => t.done).length;
         const pct = phase.tasks.length ? Math.round((doneCount / phase.tasks.length) * 100) : 0;
 
+        const filteredTasks = phase.tasks.filter(t => {
+          if (currentFilter === "todo") return !t.done;
+          if (currentFilter === "done") return !!t.done;
+          return true;
+        });
+
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-sm p-5";
         card.innerHTML = `
-          <div class="card-header">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
             <div>
-              <div class="card-title">${phase.title}</div>
-              <div class="subtitle">${phase.period}</div>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(phase.title)}</h2>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(phase.period)}</p>
             </div>
-            <span class="badge">${doneCount}/${phase.tasks.length} (${pct}%)</span>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-xs font-bold tabular-nums ${
+              pct === 100
+                ? "bg-ocean-600 text-white dark:bg-ocean-500 dark:text-slate-950"
+                : "bg-ocean-50 text-ocean-700 border border-ocean-200/80 dark:bg-ocean-950 dark:text-ocean-300 dark:border-ocean-800"
+            }">${doneCount}/${phase.tasks.length} • ${pct}%</span>
           </div>
-          <ul class="task-list"></ul>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden my-3.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-ocean-600 to-cyan-400 progress-transition" style="width: ${pct}%;"></div>
+          </div>
+          <ul class="space-y-2"></ul>
         `;
 
-        const ul = card.querySelector(".task-list");
-        phase.tasks.forEach(task => {
-          const li = createTaskElement(task, () => {
-            task.done = !task.done;
-            renderPhases();
-            saveState();
-          }, () => {
-            phase.tasks = phase.tasks.filter(x => x.id !== task.id);
-            renderPhases();
-            saveState("Завдання видалено");
+        const ul = card.querySelector("ul");
+        if (filteredTasks.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "text-xs text-slate-400 dark:text-slate-500 py-3 text-center italic";
+          empty.textContent = currentFilter === "done"
+            ? "У цьому етапі ще немає виконаних завдань."
+            : "Усі завдання цього етапу виконані!";
+          ul.appendChild(empty);
+        } else {
+          filteredTasks.forEach(task => {
+            const li = createTaskElement(task, () => {
+              task.done = !task.done;
+              renderPhases();
+              saveState();
+            }, () => {
+              phase.tasks = phase.tasks.filter(x => x.id !== task.id);
+              renderPhases();
+              saveState("Завдання видалено");
+            });
+            ul.appendChild(li);
           });
-          ul.appendChild(li);
-        });
+        }
 
         container.appendChild(card);
       });
+
+      if (prevPhaseVal && Array.from(select.options).some(o => o.value === prevPhaseVal)) {
+        select.value = prevPhaseVal;
+      }
     }
 
     function renderEnglish() {
@@ -605,7 +667,8 @@
 
       const doneCount = state.englishTasks.filter(t => t.done).length;
       const pct = state.englishTasks.length ? Math.round((doneCount / state.englishTasks.length) * 100) : 0;
-      document.getElementById("englishBadge").textContent = `${doneCount}/${state.englishTasks.length} (${pct}%)`;
+      document.getElementById("englishBadge").textContent = `${doneCount}/${state.englishTasks.length} • ${pct}%`;
+      document.getElementById("englishFill").style.width = `${pct}%`;
 
       state.englishTasks.forEach(task => {
         const li = createTaskElement(task, () => {
@@ -615,65 +678,78 @@
         }, () => {
           state.englishTasks = state.englishTasks.filter(x => x.id !== task.id);
           renderEnglish();
-          saveState("Видалено");
+          saveState("Ціль видалено");
         });
         ul.appendChild(li);
       });
     }
 
-    function createTaskElement(task, onToggle, onDelete) {
-      const li = document.createElement("li");
-      li.className = "task-item" + (task.done ? " done" : "");
-
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = task.done;
-      cb.addEventListener("change", onToggle);
-
-      const body = document.createElement("div");
-      body.className = "task-body";
-      body.innerHTML = `
-        <div class="task-text">${escapeHtml(task.text)}</div>
-        ${task.sub ? `<div class="task-sub">${escapeHtml(task.sub)}</div>` : ""}
-      `;
-
-      const del = document.createElement("button");
-      del.className = "task-del";
-      del.title = "Видалити";
-      del.textContent = "✕";
-      del.addEventListener("click", onDelete);
-
-      li.appendChild(cb);
-      li.appendChild(body);
-      li.appendChild(del);
-      return li;
+    function catBadgeClasses(cat) {
+      if (cat === "GIS") return "bg-ocean-50 text-ocean-700 border-ocean-200/80 dark:bg-ocean-950 dark:text-ocean-300 dark:border-ocean-800";
+      if (cat === "Data & SQL") return "bg-cyan-50 text-cyan-700 border-cyan-200/80 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-800";
+      return "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800";
     }
 
-    function renderGlossary(filter = "") {
+    function renderGlossary() {
       const tbody = document.getElementById("glossaryBody");
+      const mobile = document.getElementById("glossaryMobile");
       tbody.innerHTML = "";
-      const q = filter.trim().toLowerCase();
-      const filtered = GLOSSARY.filter(item =>
-        item.term.toLowerCase().includes(q) ||
-        item.meaning.toLowerCase().includes(q) ||
-        item.context.toLowerCase().includes(q) ||
-        item.cat.toLowerCase().includes(q)
-      );
+      mobile.innerHTML = "";
 
-      document.getElementById("glossaryCount").textContent = `${filtered.length} термінів`;
+      const q = document.getElementById("glossarySearch").value.trim().toLowerCase();
+      const filtered = GLOSSARY.filter(item => {
+        const matchesCat = currentGlossaryCat === "all" || item.cat === currentGlossaryCat;
+        const matchesQ = !q ||
+          item.term.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.context.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      document.getElementById("glossaryCount").textContent = `${filtered.length} ${pluralTerms(filtered.length)}`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="px-4 py-8 text-center text-sm text-slate-400">Нічого не знайдено. Спробуйте інший запит.</td></tr>`;
+        mobile.innerHTML = `<div class="py-6 text-center text-sm text-slate-400">Нічого не знайдено. Спробуйте інший запит.</div>`;
+        return;
+      }
 
       filtered.forEach(item => {
+        const badgeCls = catBadgeClasses(item.cat);
+
         const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors";
         tr.innerHTML = `
-          <td>
-            <div class="glossary-term">${escapeHtml(item.term)}</div>
-            <span class="glossary-cat">${escapeHtml(item.cat)}</span>
+          <td class="px-4 py-3 align-top">
+            <div class="font-bold text-ocean-700 dark:text-ocean-400">${escapeHtml(item.term)}</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badgeCls}">${escapeHtml(item.cat)}</span>
           </td>
-          <td>${escapeHtml(item.meaning)}</td>
-          <td>${escapeHtml(item.context)}</td>
+          <td class="px-4 py-3 align-top text-slate-700 dark:text-slate-200">${escapeHtml(item.meaning)}</td>
+          <td class="px-4 py-3 align-top text-slate-500 dark:text-slate-400 text-xs sm:text-sm">${escapeHtml(item.context)}</td>
         `;
         tbody.appendChild(tr);
+
+        const mCard = document.createElement("div");
+        mCard.className = "p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800";
+        mCard.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div class="font-bold text-sm text-ocean-700 dark:text-ocean-400 leading-snug">${escapeHtml(item.term)}</div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeCls}">${escapeHtml(item.cat)}</span>
+          </div>
+          <div class="text-sm text-slate-700 dark:text-slate-200 leading-snug">${escapeHtml(item.meaning)}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60">
+            <span class="font-semibold text-slate-600 dark:text-slate-300">В Онтаріо:</span> ${escapeHtml(item.context)}
+          </div>
+        `;
+        mobile.appendChild(mCard);
       });
+    }
+
+    function pluralTerms(n) {
+      if (n % 10 === 1 && n % 100 !== 11) return "термін";
+      if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return "терміни";
+      return "термінів";
     }
 
     function updateProgress() {
@@ -687,31 +763,42 @@
       document.getElementById("progressFill").style.width = `${pct}%`;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    // Tabs
+    // Tab switching
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        setActiveTabStyle(btn);
+        document.querySelectorAll(".section-view").forEach(v => v.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
       });
     });
 
-    // Theme
+    // Roadmap filters
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        setFilterStyle();
+        renderPhases();
+      });
+    });
+
+    // Glossary categories
+    document.querySelectorAll(".gcat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentGlossaryCat = btn.dataset.gcat;
+        setGlossaryCatStyle();
+        renderGlossary();
+      });
+    });
+
+    // Theme toggle
     document.getElementById("themeToggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
-      saveState();
+      saveState(state.theme === "dark" ? "Темну тему увімкнено" : "Світлу тему увімкнено");
     });
 
-    // Add Roadmap Task
-    document.getElementById("addTaskBtn").addEventListener("click", () => {
+    // Add Roadmap Task (button + Enter)
+    function addRoadmapTask() {
       const input = document.getElementById("newTaskText");
       const text = input.value.trim();
       if (!text) return;
@@ -723,10 +810,14 @@
         renderPhases();
         saveState("Завдання додано!");
       }
+    }
+    document.getElementById("addTaskBtn").addEventListener("click", addRoadmapTask);
+    document.getElementById("newTaskText").addEventListener("keydown", e => {
+      if (e.key === "Enter") addRoadmapTask();
     });
 
-    // Add English Task
-    document.getElementById("addEngTaskBtn").addEventListener("click", () => {
+    // Add English Task (button + Enter)
+    function addEnglishTask() {
       const input = document.getElementById("newEngTaskText");
       const text = input.value.trim();
       if (!text) return;
@@ -734,19 +825,30 @@
       input.value = "";
       renderEnglish();
       saveState("Ціль з англійської додано!");
+    }
+    document.getElementById("addEngTaskBtn").addEventListener("click", addEnglishTask);
+    document.getElementById("newEngTaskText").addEventListener("keydown", e => {
+      if (e.key === "Enter") addEnglishTask();
     });
+
+    // Glossary search
+    document.getElementById("glossarySearch").addEventListener("input", renderGlossary);
 
     // Notes
     const notesEl = document.getElementById("personalNotes");
+    const notesCount = document.getElementById("notesCount");
+    const notesStatus = document.getElementById("notesStatus");
     notesEl.value = state.notes || "";
+    notesCount.textContent = `${notesEl.value.length} символів`;
     notesEl.addEventListener("input", () => {
       state.notes = notesEl.value;
-      saveState();
-    });
-
-    // Glossary Search
-    document.getElementById("glossarySearch").addEventListener("input", (e) => {
-      renderGlossary(e.target.value);
+      notesCount.textContent = `${notesEl.value.length} символів`;
+      notesStatus.textContent = "Зберігається...";
+      clearTimeout(notesTimer);
+      notesTimer = setTimeout(() => {
+        saveState();
+        notesStatus.textContent = "Збережено ✓";
+      }, 300);
     });
 
     // Export JSON
@@ -758,7 +860,7 @@
       a.download = "gis-roadmap-progress.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Прогрес експортовано!");
+      showToast("Прогрес експортовано у JSON");
     });
 
     // Import JSON
@@ -772,27 +874,38 @@
       reader.onload = (ev) => {
         try {
           const imported = JSON.parse(ev.target.result);
-          if (imported && imported.phases) {
+          if (imported && Array.isArray(imported.phases)) {
+            if (!Array.isArray(imported.englishTasks)) {
+              imported.englishTasks = JSON.parse(JSON.stringify(DEFAULT_STATE.englishTasks));
+            }
             state = imported;
             applyTheme();
             notesEl.value = state.notes || "";
+            notesCount.textContent = `${notesEl.value.length} символів`;
             renderPhases();
             renderEnglish();
-            saveState("Прогрес успішно імпортовано!");
+            saveState("Прогрес імпортовано!");
+          } else {
+            alert("Неправильний формат JSON-файлу.");
           }
         } catch (err) {
           alert("Помилка читання JSON-файлу.");
         }
       };
       reader.readAsText(file);
+      e.target.value = "";
     });
 
     // Reset
     document.getElementById("resetBtn").addEventListener("click", () => {
-      if (confirm("Точно скинути весь прогрес та власні завдання?")) {
+      if (confirm("Точно скинути весь прогрес, нотатки та власні завдання?")) {
         state = JSON.parse(JSON.stringify(DEFAULT_STATE));
         applyTheme();
         notesEl.value = "";
+        notesCount.textContent = "0 символів";
+        notesStatus.textContent = "Автозбереження";
+        currentFilter = "all";
+        setFilterStyle();
         renderPhases();
         renderEnglish();
         saveState("Прогрес скинуто");
@@ -801,6 +914,9 @@
 
     // Init
     applyTheme();
+    setActiveTabStyle(document.querySelector('.tab-btn[data-tab="roadmap"]'));
+    setFilterStyle();
+    setGlossaryCatStyle();
     renderPhases();
     renderEnglish();
     renderGlossary();
